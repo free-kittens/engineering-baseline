@@ -1,3 +1,49 @@
+```ansi
+
+              [0;35m╲  ╲  [0m[0;34m────════[0m[0;35m░▒▓[0m[0;34m██████████████████████████████████[0m[0;35m▓▒░[0m[0;34m════────[0m[0;35m  ╱  ╱[0m
+                        [0;34m╲ ╲[0m      [0;35m╲[0m   [1;37me n g i n e e r i n g[0m   [0;35m╱[0m      [0;34m╱ ╱[0m
+
+                     [1;37m█████[0m            [1;37m█████[0m          [1;37m██[0m            [1;37m██[0m  [1;37m██[0m
+                    [1;37m██[0m[0;34m▒▒[0m[1;37m██[0m[0;34m▒[0m  [1;37m████[0m   [1;37m██[0m [0;34m▒▒▒▒▒[0m[1;37m██████[0m  [1;37m██[0m[0;34m▒▒[0m    [1;37m████[0m  [1;37m███[0m[0;34m▒[0m[1;37m██[0m[0;34m▒▒[0m[1;37m██████[0m
+                   [1;35m█████[0m [0;34m▒▒[0m[1;35m██[0m [0;34m▒[0m[1;35m██[0m[0;34m▒[0m  [1;35m████[0m   [1;35m██[0m[0;34m▒▒▒▒▒▒[0m[1;35m██[0m[0;34m▒▒[0m     [1;35m██[0m[0;34m▒▒▒[0m[1;35m██████[0m[0;34m▒▒[0m[1;35m██[0m[0;34m▒▒▒▒▒▒[0m
+                  [1;35m██[0m[0;34m▒▒[0m[1;35m██[0m[0;34m▒[0m [1;35m██[0m[0;34m▒▒[0m[1;35m██[0m[0;34m▒▒[0m   [0;34m▒[0m[1;35m██[0m[0;34m▒[0m [1;35m█████[0m   [1;35m██[0m[0;34m▒▒[0m     [1;35m██[0m[0;34m▒▒[0m [1;35m██[0m[0;34m▒[0m[1;35m███[0m[0;34m▒▒[0m[1;35m█████[0m
+                 [0;35m██[0m[0;34m▒▒[0m[0;35m██[0m[0;34m▒▒[0m[0;35m██████[0m[0;34m▒▒[0m    [0;35m██[0m[0;34m▒▒[0m[0;35m██[0m[0;34m▒▒▒▒▒[0m [0;35m██[0m[0;34m▒▒[0m     [0;35m██[0m[0;34m▒▒[0m [0;35m██[0m[0;34m▒▒[0m[0;35m██[0m[0;34m▒▒[0m[0;35m██[0m[0;34m▒▒▒▒▒[0m
+                [0;35m█████[0m [0;34m▒▒[0m[0;35m██[0m[0;34m▒▒[0m[0;35m██[0m[0;34m▒▒[0m[0;35m█████[0m [0;34m▒▒[0m[0;35m██[0m[0;34m▒▒[0m    [0;35m██████[0m   [0;35m██[0m[0;34m▒▒[0m [0;35m██[0m[0;34m▒▒[0m[0;35m██[0m[0;34m▒▒[0m[0;35m██[0m[0;34m▒▒[0m
+                 [0;34m▒▒▒▒▒[0m [0;35m██[0m[0;34m▒▒[0m[0;35m██[0m[0;34m▒▒[0m  [0;34m▒▒▒▒▒[0m [0;35m██████[0m    [1;35m▌[0m[0;34m▒▒▒▒▒[0m[0;35m████[0m[0;34m▒[0m   [0;34m▒▒[0m  [0;34m▒▒[0m[0;35m██████[0m
+                       [1;35m▌[0m[0;34m▒▒[0m  [0;34m▒▒[0m          [0;34m▒▒▒▒▒▒[0m   [1;35m▘[0m      [0;34m▒▒▒▒[0m          [0;34m▒▒▒[0m[1;35m▌[0m[0;34m▒▒[0m
+                       [1;35m▌[0m                                                 [1;35m▌[0m
+                       [1;35m▘[0m                                                 [1;35m▌[0m
+                                                                         [1;35m▘[0m
+
+                        [0;34m╱ ╱[0m      [0;35m╱[0m           [1;35m=^.^=[0m           [0;35m╲[0m      [0;34m╲ ╲[0m
+                    [0;34m────════[0m[0;35m▓▒░[0m   [1;37mlearn[0m[0;35m  ┼  [0m[1;37mpractice[0m[0;35m  ┼  [0m[1;37mlead[0m   [0;35m░▒▓[0m[0;34m════────[0m
+
+[0;34m════════════════════════════════════════════════════════════════════════════════════════════════[0m
+  [2;37mRULES   :[0m [1;37m12 decisions[0m                [2;37mLEVELS  :[0m [0;35mlearn / practice / lead[0m
+  [2;37mTOOLS   :[0m [1;37many[0m                         [2;37mFORMAT  :[0m [0;35magent skills[0m
+[0;34m══[0m[0;35m[ [0m[1;35mDECISIONS[0m[0;35m ][0m[0;34m═════════════════════════════════════════════════════════════════════════════════[0m
+  [1;35mBL-01   [0m[1;37msource code and review                      [0m[0;37mbaseline-repo[0m
+  [1;35mBL-02   [0m[1;37mtesting                                     [0m[0;37mbaseline-testing[0m
+  [1;35mBL-03   [0m[1;37mpinning                                     [0m[0;37mbaseline-repo[0m
+  [1;35mBL-04   [0m[1;37mkeeping up to date                          [0m[0;37mbaseline-repo[0m
+  [1;35mBL-05   [0m[1;37mvulnerability and license scanning          [0m[0;37mbaseline-scanning[0m
+  [1;35mBL-06   [0m[1;37mhistory and versions                        [0m[0;37mbaseline-repo[0m
+  [1;35mBL-07   [0m[1;37minfrastructure and deployments as code      [0m[0;37mbaseline-iac[0m
+  [1;35mBL-08   [0m[1;37msecrets                                     [0m[0;37mbaseline-secrets[0m
+  [1;35mBL-09   [0m[1;37mobservability                               [0m[0;37mbaseline-observability[0m
+  [1;35mBL-10   [0m[1;37mbackups and recovery                        [0m[0;37mbaseline-recovery[0m
+  [1;35mBL-11   [0m[1;37mincidents and learning from failure         [0m[0;37mbaseline-recovery[0m
+  [1;35mBL-12   [0m[1;37minstructions for the ai                     [0m[0;37mbaseline-ai-instructions[0m
+[0;34m══[0m[0;35m[ [0m[1;35mACCOUNTABLE[0m[0;35m ][0m[0;34m═══════════════════════════════════════════════════════════════════════════════[0m
+
+  [1;37mthe ai helps[0m[0;35m  ┼  [0m[1;37ma person reads the diff[0m[0;35m  ┼  [0m[1;37ma person merges[0m
+
+[0;34m────────────────────────────────────────────────────────────────────────────────────────────────[0m
+[2;37m  engineering-baseline.nfo                                         free-kittens // purr // eof  [0m
+```
+
+[![validate](https://img.shields.io/github/actions/workflow/status/free-kittens/engineering-baseline/validate.yml?branch=main&label=validate&style=flat-square&color=b048b5)](https://github.com/free-kittens/engineering-baseline/actions/workflows/validate.yml) [![commits](https://img.shields.io/github/actions/workflow/status/free-kittens/engineering-baseline/commits.yml?label=commits&style=flat-square&color=b048b5)](https://github.com/free-kittens/engineering-baseline/actions/workflows/commits.yml) [![release](https://img.shields.io/github/v/release/free-kittens/engineering-baseline?display_name=tag&sort=semver&style=flat-square&color=b048b5)](https://github.com/free-kittens/engineering-baseline/releases) [![license](https://img.shields.io/github/license/free-kittens/engineering-baseline?style=flat-square&color=3b4cc0)](LICENSE) [![agent skills](https://img.shields.io/badge/agent%20skills-12%20decisions-3b4cc0?style=flat-square)](https://agentskills.io) [![conventional commits](https://img.shields.io/badge/conventional%20commits-1.0.0-3b4cc0?style=flat-square)](https://www.conventionalcommits.org)
+
 # Engineering baseline
 
 An engineering baseline for building projects with an AI assistant, written as skills the assistant can follow.

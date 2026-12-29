@@ -32,6 +32,9 @@ jobs:
           pipx run yamllint==1.37.1 -d relaxed .github skills
           find skills -name '*.json' -exec python3 -m json.tool {} \; > /dev/null
 
+      - name: README banner is up to date
+        run: python3 scripts/banner.py --check
+
       - name: Hook tests
         run: python3 skills/baseline-ai-instructions/hooks/test_guard_merge.py
 

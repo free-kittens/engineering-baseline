@@ -8,6 +8,7 @@ Skills for an engineering baseline: twelve decisions (BL-01 to BL-12) for projec
 - Test the hook: `python3 skills/baseline-ai-instructions/hooks/test_guard_merge.py`
 - Lint workflows: `actionlint .github/workflows/*.yml skills/*/templates/.github/workflows/*.yml`
 - Lint YAML: `yamllint -d relaxed .github skills`
+- README banner and badges: edit and run `python3 scripts/banner.py`, never the generated block by hand. When a decision is renamed, update `DECISIONS` there too.
 
 ## Conventions
 
