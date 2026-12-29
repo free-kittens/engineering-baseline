@@ -1,0 +1,54 @@
+---
+name: baseline-iac
+description: Infrastructure and deployments as code for the engineering baseline (BL-07) - servers, networks, DNS, routers and the services on them described in OpenTofu, Terraform or Compose, changed by pull request with a plan to read before anything is applied, and deployed and rolled back by automation. Use when managing infrastructure or configuration, importing something that was set up by hand, writing a plan, apply or deploy workflow, rolling back, or when someone is about to change a server or a cloud console by hand.
+---
+
+# Infrastructure and deployments as code (BL-07)
+
+**Decision:** servers, networks, DNS and the services on them are described in code, changed by pull request, planned before they're applied, and deployed by automation, not by hand.
+
+Nobody can review a click in a web interface, and the AI can't either. If something can be configured from code, configure it from code, and don't change it by hand behind Git's back.
+
+## Rules
+
+- **Plan before apply, always.** Show the plan to the person before anything is applied, and say in plain words what it adds, changes and destroys. Never run `apply`, `destroy` or `-auto-approve` against real infrastructure unless the person asks for that specific apply.
+- **Import before change.** For anything that already exists, import it first (`import` blocks, or `tofu import`) and adjust the code until the plan shows only imports and **0 to add, 0 to change, 0 to destroy**. Only then make the first real change, in a pull request of its own.
+- **Ignore what you don't own.** If a provider fills in defaults that differ from what's there, prefer setting the real values; otherwise use `lifecycle { ignore_changes = [...] }` with a comment saying why.
+- **One change per pull request,** so the plan stays readable.
+- **Pin providers and modules** to exact versions and commit `.terraform.lock.hcl` (BL-03).
+
+## State and secrets
+
+- State can contain secrets. Use encrypted state ([OpenTofu state encryption](https://opentofu.org/docs/language/state/encryption/)) or a backend that encrypts at rest, and never commit state to the repo.
+- Back up the state off the machine it lives on (BL-10).
+- Check which attributes a provider marks as sensitive before a plan is posted anywhere. A secret set in a second, non-sensitive attribute will be printed in the plan. Use `sensitive = true` on variables and outputs that carry secrets (BL-08).
+
+## Workflows
+
+- **Pull request:** run `fmt -check`, `validate` and `plan`, and post the plan as a comment on the pull request.
+- **Merge to `main`:** apply the reviewed change. Use a GitHub environment with protection rules if the person wants a final approval.
+- **Schedule:** a nightly `plan -detailed-exitcode` that fails on drift, so changes made by hand are noticed (Lead).
+
+If GitHub's runners can't reach the infrastructure (a home network, a private network), use a self-hosted runner inside it that connects out to GitHub, rather than opening the firewall. A self-hosted runner must **never** be used by a public repository: anyone who can open a pull request could run code on it.
+
+## Deployments
+
+- **Merging deploys.** A deploy is a workflow triggered by a change on `main`, not a command someone types on a server. Anyone who can merge can deploy, and nobody needs to remember the steps.
+- **Rolling back is a revert.** Revert the pull request and merge it; the same workflow deploys the previous state. If that isn't possible for something (a database migration), say so in the pull request before it's merged.
+- **Record every deploy.** Set `environment:` on the deploy job so GitHub keeps a history of what was deployed where and when. Environment protection rules can add a manual approval for production.
+- **Deploy small and often.** A deploy is routine, not an event to schedule around.
+- **Know how often a deploy fails (Lead).** Count failed and rolled-back deploys against all deploys, from the workflow history or from the deploys' own telemetry (`baseline-observability`).
+
+## Scanning the code (Lead)
+
+Scan infrastructure code for misconfigurations and insecure defaults in the pull request workflow, for example with `trivy config .` or `checkov -d .`, and treat a finding like a failing test: fix it or ignore it in the tool's config with a reason.
+
+## Compose and services
+
+Docker Compose files, service configuration and dashboards count as code too: keep them in the repo, pin images by digest, deploy them from a workflow on merge, and have the deploy wait until the service reports ready before calling it a success.
+
+## Levels
+
+- **Learn:** configuration and deploys done by hand, maybe with notes, and deploying feels risky.
+- **Practice:** configuration in the repo, plan posted on the pull request, merging deploys it, rolling back is a revert, and deploys are recorded in GitHub Environments.
+- **Lead:** scheduled drift detection, encrypted and backed-up state, everything that exists imported before it's changed, misconfiguration scanning, and a known deploy failure rate.
