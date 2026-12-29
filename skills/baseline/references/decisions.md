@@ -12,7 +12,7 @@ The person building the project is accountable for the baseline. The AI does muc
 | BL-02 | Code comes with unit tests, and every change request is tested before it can be merged | `baseline-testing` |
 | BL-03 | Everything a build depends on is pinned to a version that can't move | `baseline-repo` |
 | BL-04 | Dependencies are updated continuously, in small change requests | `baseline-repo` |
-| BL-05 | What actually runs is scanned for known vulnerabilities | `baseline-scanning` |
+| BL-05 | What actually runs is scanned for known vulnerabilities, and dependency licenses are checked | `baseline-scanning` |
 | BL-06 | The history and the version numbers say what changed | `baseline-repo` |
 | BL-07 | Infrastructure and deployments are code, planned before they're applied | `baseline-iac` |
 | BL-08 | Secrets stay out of the repo, the logs and the AI's context | `baseline-secrets` |
@@ -61,15 +61,15 @@ Dependencies are updated continuously, in small change requests that a bot opens
 - **Practice:** an update bot opens change requests for security fixes and new versions in every ecosystem the repo uses, CI components and images included, and the release notes of major versions are read before merging.
 - **Lead:** malicious package alerts are on where the platform has them, and update change requests don't sit long enough to pile up.
 
-## BL-05 Vulnerability scanning
+## BL-05 Vulnerability and license scanning
 
-What actually runs is scanned for known vulnerabilities on a schedule, and the critical ones that have a fix get fixed.
+What actually runs is scanned for known vulnerabilities on a schedule, the critical ones that have a fix get fixed, and the licenses of dependencies are checked against what the project allows.
 
-**Why:** the update bot sees the dependencies in manifests, not everything inside a container image or on a server. **Without it**, the vulnerabilities are still there, you just don't know about them.
+**Why:** the update bot sees the dependencies in manifests, not everything inside a container image or on a server, and nobody reads the license of every package an AI adds. **Without it**, the vulnerabilities are still there, you just don't know about them, and a dependency's license can quietly conflict with how the project is used or shared.
 
-- **Learn:** the update bot's alerts are the only scanning.
-- **Practice:** a scheduled scan of the repo and of what is deployed, with an alert for critical vulnerabilities that can be fixed.
-- **Lead:** results are kept over time on a dashboard, and images pick up their base image's security fixes on every deploy.
+- **Learn:** the update bot's alerts are the only scanning, and nobody has looked at the licenses.
+- **Practice:** a scheduled scan of the repo and of what is deployed, with an alert for critical vulnerabilities that can be fixed, and a CI check of new dependencies' licenses against a list of allowed licenses.
+- **Lead:** an SBOM is made for everything that's built and scanned again every day, so new vulnerabilities are found without a rebuild, results are kept over time on a dashboard, and images pick up their base image's security fixes on every deploy.
 
 ## BL-06 History and versions
 
@@ -79,7 +79,7 @@ Commits follow Conventional Commits, and releases follow semantic versioning.
 
 - **Learn:** commit messages are whatever was typed, and there are no tags.
 - **Practice:** CI checks change request titles, change request descriptions say what changed and why, merges are squashed, releases are `vX.Y.Z` tags that never move, and there's a changelog.
-- **Lead:** releases are built by CI from a signed tag, and tags are protected from being moved or deleted.
+- **Lead:** commit messages are also checked locally before the commit is made, releases are built by CI from a signed tag, and tags are protected from being moved or deleted.
 
 ## BL-07 Infrastructure and deployments as code
 
@@ -98,8 +98,8 @@ Secrets never go in the repo, the logs or the AI's context, and every secret can
 **Why:** everything the AI reads, a config file, a log, the output of a command, ends up in the conversation, and maybe with the AI's provider. **Without it**, a secret leaks once and stays leaked.
 
 - **Learn:** secrets in a `.env` file next to the code, hoping `.gitignore` is right.
-- **Practice:** secrets in the CI platform's secret store, a secret manager or files outside the repo, secret scanning with push protection is on and its findings are dealt with straight away, and plans, logs and images are checked for secrets before they're shared.
-- **Lead:** rotating a secret is a script or automatic, and static credentials are replaced with short-lived ones (workload identity federation, OIDC) where the platform allows it.
+- **Practice:** secrets in the CI platform's secret store, a secret manager or files outside the repo, secret scanning runs in CI on every change request and as push protection, its findings are dealt with straight away, and plans, logs and images are checked for secrets before they're shared.
+- **Lead:** secrets are also caught before the commit is made, rotating a secret is a script or automatic, and static credentials are replaced with short-lived ones (workload identity federation, OIDC) where the platform allows it.
 
 ## BL-09 Observability
 

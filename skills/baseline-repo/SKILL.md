@@ -59,6 +59,10 @@ Add a CI check of the change request title and every commit message:
 - GitLab CI: [templates/gitlab/commits.gitlab-ci.yml](templates/gitlab/commits.gitlab-ci.yml), included from `.gitlab-ci.yml`
 - Elsewhere: the same script works in any CI that has the title and the base and head commits.
 
+The CI check is what enforces the convention, whatever tool runs it. [commitlint](https://commitlint.js.org) with `@commitlint/config-conventional` is a common alternative to the script, especially in JavaScript projects.
+
+Check locally too (Lead), so a bad message is caught before it's pushed: [templates/.pre-commit-config.yaml](templates/.pre-commit-config.yaml) runs [conventional-pre-commit](https://github.com/compilerla/conventional-pre-commit) on every commit message and TruffleHog on every commit (BL-08), with [pre-commit](https://pre-commit.com). Install it with `pre-commit install --hook-type pre-commit --hook-type commit-msg`. lefthook or husky with commitlint do the same. Local hooks can be skipped, so they never replace the CI check.
+
 If the person keeps work and personal identities apart, set the CI variable `BLOCKED_EMAIL_PATTERN` (an extended regex such as `@example\.com$`) and the check fails on commits with those addresses.
 
 Messages are `<type>(<scope>): <summary>` with a lower-case type and an imperative summary in plain English: `feat: add the export command`, `fix(api): retry on 503`, `ci(deps): bump the checkout action`. Types: feat, fix, docs, test, ci, build, refactor, perf, style, chore, revert. `!` after the type, or a `BREAKING CHANGE:` footer, marks a breaking change. Write this convention into the repo's AI instructions (`baseline-ai-instructions`).

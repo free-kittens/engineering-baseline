@@ -1,0 +1,19 @@
+# License policy for grant (BL-05): https://github.com/anchore/grant
+# Licenses that dependencies may use, as SPDX ids or patterns. Anything else
+# fails the check. Adjust to how the project is used and shared, and write
+# down why in AGENTS.md.
+require-license: false
+require-known-license: false
+
+allow:
+  - MIT.*
+  - Apache.*
+  - BSD.*
+  - ISC
+  - 0BSD
+  - MPL.*
+  - CC0.*
+  - Unlicense
+
+# Packages whose license grant gets wrong, each with a reason.
+ignore-packages: []

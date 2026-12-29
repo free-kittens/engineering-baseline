@@ -20,7 +20,7 @@ Where a skill needs commands or files, it has them for GitHub and GitLab, and sa
 | BL-02 | Code comes with unit tests, and every change request is tested before it can be merged | [baseline-testing](skills/baseline-testing/SKILL.md) |
 | BL-03 | Everything a build depends on is pinned to a version that can't move | [baseline-repo](skills/baseline-repo/SKILL.md) |
 | BL-04 | Dependencies are updated continuously, in small change requests | [baseline-repo](skills/baseline-repo/SKILL.md) |
-| BL-05 | What actually runs is scanned for known vulnerabilities | [baseline-scanning](skills/baseline-scanning/SKILL.md) |
+| BL-05 | What actually runs is scanned for known vulnerabilities, and dependency licenses are checked | [baseline-scanning](skills/baseline-scanning/SKILL.md) |
 | BL-06 | The history and the version numbers say what changed | [baseline-repo](skills/baseline-repo/SKILL.md) |
 | BL-07 | Infrastructure and deployments are code, planned before they're applied | [baseline-iac](skills/baseline-iac/SKILL.md) |
 | BL-08 | Secrets stay out of the repo, the logs and the AI's context | [baseline-secrets](skills/baseline-secrets/SKILL.md) |
@@ -44,6 +44,8 @@ git clone https://github.com/free-kittens/engineering-baseline.git
 cp -R engineering-baseline/skills/* ~/.claude/skills/
 ```
 
+Other people's skills go deeper on some subjects, such as [OllyGarden's OpenTelemetry skills](https://github.com/ollygarden/opentelemetry-agent-skills) for BL-09. [related-skills.md](skills/baseline/references/related-skills.md) lists them, and the baseline skills hand over to them when they're installed.
+
 For other assistants, see their documentation on skills, or point the assistant at `skills/baseline/SKILL.md` from your `AGENTS.md`. Then ask it to assess a repository against the engineering baseline, or to set up a new one. The `baseline` skill explains the decisions and points to the others.
 
 The guard hook in [skills/baseline-ai-instructions/hooks](skills/baseline-ai-instructions/hooks) stops an assistant from merging change requests, pushing to `main` and force pushing. It's written for Claude Code's hooks and can be called from other assistants that have pre-command hooks. Branch protection on the code host does the same job for every assistant.
@@ -54,7 +56,7 @@ BL-01, BL-02 and BL-08: get the code into change requests, let CI check them, an
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). This repository follows its own baseline: pull requests, Conventional Commits, pinned actions, Dependabot, tests for the hook, and a changelog. Examples and templates for more platforms are welcome.
+See [CONTRIBUTING.md](CONTRIBUTING.md). This repository follows its own baseline: pull requests, Conventional Commits, pinned actions, Dependabot, tests for the hook, and a changelog. Examples and templates for more platforms are welcome, and so are suggestions for related skills.
 
 ## License
 

@@ -17,9 +17,13 @@ When the AI does the heavy lifting, the person runs code they only partly unders
   - a job or script: when it ran, whether it succeeded, how long it took and how much it did;
   - an integration with something else: calls, errors and latency of the dependency;
   - anything with a queue, cache or limit: how full it is.
-- **Prefer standards.** [OpenTelemetry](https://opentelemetry.io) for traces, metrics and logs; Prometheus conventions for metric names (`_total`, `_seconds`, base units) and low-cardinality labels. Never put user data, IDs or secrets in labels or logs.
+- **Prefer standards.** [OpenTelemetry](https://opentelemetry.io) for traces, metrics and logs, so the backend can be changed later; Prometheus conventions for metric names (`_total`, `_seconds`, base units) and low-cardinality labels. Never put user data, IDs or secrets in labels or logs.
 - **Logs are structured** (JSON or logfmt) with a level, a message and the fields that explain it.
 - **Describe it in the change request:** which signals were added, what normal looks like, and which query or dashboard shows it.
+
+## Going deeper
+
+This skill decides what to observe and checks that it's there. For how, in the project's language, Collector or semantic conventions, use [OllyGarden's OpenTelemetry skills](https://github.com/ollygarden/opentelemetry-agent-skills) if they're installed (`otel-go`, `otel-python`, `otel-collector`, `otel-semantic-conventions`, `otel-cicd` and others). They look up current upstream docs instead of relying on what the model remembers, which matters for a project that changes as fast as OpenTelemetry. See [related-skills.md](../baseline/references/related-skills.md) for how to install them.
 
 ## After a deploy
 

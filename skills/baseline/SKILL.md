@@ -27,9 +27,11 @@ The decisions, their reasons and their levels are in [references/decisions.md](r
 | --- | --- |
 | BL-01, BL-03, BL-04, BL-06 | `baseline-repo`: create or adopt a repo, settings, branch protection, pinning, the update bot, commits and releases |
 | BL-02 | `baseline-testing` |
-| BL-05 | `baseline-scanning` |
+| BL-05 | `baseline-scanning`: vulnerabilities, SBOMs and licenses |
 | BL-07 | `baseline-iac` |
 | BL-08 | `baseline-secrets` |
 | BL-09 | `baseline-observability` |
 | BL-10, BL-11 | `baseline-recovery` |
 | BL-12 | `baseline-ai-instructions` |
+
+Other people's skills go deeper on some subjects, such as OpenTelemetry for BL-09. [references/related-skills.md](references/related-skills.md) lists them and how to install them safely. Use them when they're installed; when they aren't, mention them once where they would help.
