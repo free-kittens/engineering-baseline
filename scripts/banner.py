@@ -1,24 +1,24 @@
 # Builds the ANSI .nfo banner and the badges at the top of README.md, in the style of the
-# free-kittens profile. GitHub shows it in colour inside an ```ansi code block.
+# free-kittens profile, with a font of its own. GitHub shows it in colour inside an ```ansi code block.
 # Run: python3 scripts/banner.py         (rewrites the banner in README.md)
 #      python3 scripts/banner.py --check (fails if README.md is out of date)
 import itertools
 import os
 import sys
 
+# A block font with box-drawing shadows ("ANSI Shadow" style), drawn here so
+# the banner needs nothing installed. The free-kittens profile uses a
+# graffiti tag; this one is deliberately different.
 GLYPHS = {
-    'B': ["##### ", "##  ##", "##### ", "##  ##", "##  ##", "##### "],
-    'A': [" #### ", "##  ##", "##  ##", "######", "##  ##", "##  ##"],
-    'S': [" #####", "##    ", " #### ", "    ##", "    ##", "##### "],
-    'E': ["######", "##    ", "##### ", "##    ", "##    ", "######"],
-    'L': ["##    ", "##    ", "##    ", "##    ", "##    ", "######"],
-    'I': ["####", " ## ", " ## ", " ## ", " ## ", "####"],
-    'N': ["##  ##", "### ##", "######", "## ###", "##  ##", "##  ##"],
+    'B': ["██████╗ ", "██╔══██╗", "██████╔╝", "██╔══██╗", "██████╔╝", "╚═════╝ "],
+    'A': [" █████╗ ", "██╔══██╗", "███████║", "██╔══██║", "██║  ██║", "╚═╝  ╚═╝"],
+    'S': ["███████╗", "██╔════╝", "███████╗", "╚════██║", "███████║", "╚══════╝"],
+    'E': ["███████╗", "██╔════╝", "█████╗  ", "██╔══╝  ", "███████╗", "╚══════╝"],
+    'L': ["██╗     ", "██║     ", "██║     ", "██║     ", "███████╗", "╚══════╝"],
+    'I': ["██╗", "██║", "██║", "██║", "██║", "╚═╝"],
+    'N': ["███╗   ██╗", "████╗  ██║", "██╔██╗ ██║", "██║╚██╗██║", "██║ ╚████║", "╚═╝  ╚═══╝"],
 }
 WORD = "BASELINE"
-BOUNCE = [0, 1, 0, 1, 0, 1, 0, 1]
-DRIPS = {1: [(0, 3)], 4: [(1, 2)], 7: [(4, 4)]}  # letter index -> [(col in glyph, length)]
-H = 6
 W = 96
 
 DECISIONS = [
@@ -54,43 +54,17 @@ def c(code, s):
 
 
 def tag():
-    """Graffiti tag: bouncing letters, italic slant, drop shadow, paint drips."""
-    grid, drips, x = set(), [], 0
-    for i, ch in enumerate(WORD):
-        g, b = GLYPHS[ch], BOUNCE[i]
-        for r, line in enumerate(g):
-            for cx, p in enumerate(line):
-                if p == "#":
-                    grid.add((r + b, x + cx))
-        for dc, ln in DRIPS.get(i, []):
-            drips.append((H + b, x + dc, ln))
-        x += len(g[0]) + 2
-    slant = lambda r: H + 1 - r
-    mask = {(r, col + slant(r)) for r, col in grid}
-    drip = {}
-    for r0, col, ln in drips:
-        for k in range(ln):
-            drip[(r0 + k, col + slant(r0 - 1))] = "▌" if k < ln - 1 else "▘"
-    shadow = {(r + 1, col + 1) for r, col in mask} - mask
-    cells = mask | shadow | set(drip)
-    width = max(col for _, col in cells) + 1
-    height = max(r for r, _ in cells) + 1
-    shades = ["1;37", "1;37", "1;35", "1;35", "0;35", "0;35", "0;35"]
+    """The word in the block font: blocks shade from white to purple, top to
+    bottom, and the box-drawing shadow is blue."""
+    shades = ["1;37", "1;37", "1;35", "1;35", "0;35", "0;35"]
+    rows = ["".join(GLYPHS[ch][r] for ch in WORD) for r in range(len(GLYPHS["B"]))]
+    width = max(len(r) for r in rows)
     lines = []
-    for r in range(height):
-        row = []
-        for col in range(width):
-            if (r, col) in mask:
-                row.append((shades[min(r, len(shades) - 1)], "█"))
-            elif (r, col) in drip:
-                row.append(("1;35", drip[(r, col)]))
-            elif (r, col) in shadow:
-                row.append(("0;34", "▒"))
-            else:
-                row.append((None, " "))
+    for r, text in enumerate(rows):
+        kind = lambda ch: None if ch == " " else (shades[r] if ch == "█" else "0;34")
         out = ""
-        for k, grp in itertools.groupby(row, key=lambda t: t[0]):
-            txt = "".join(t[1] for t in grp)
+        for k, grp in itertools.groupby(text, key=kind):
+            txt = "".join(grp)
             out += txt if k is None else c(k, txt)
         lines.append((" " * ((W - width) // 2) + out).rstrip())
     return lines
