@@ -49,7 +49,7 @@ The shape is borrowed from the engineering baselines that larger organizations u
 
 ## Any tools
 
-The decisions are about practices, not products. They apply just as much to someone using Claude, GitHub, a small VPS provider and Grafana as to someone using ChatGPT, GitLab, Google Cloud and Honeycomb. Products are named only as examples, and any tool that does the same job counts. [tools.md](skills/baseline/references/tools.md) lists the terms the baseline uses, such as *change request* for a pull request or merge request, with common tools for each.
+The decisions describe practices. They apply just as much to someone using Claude, GitHub, a small VPS provider and Grafana as to someone using ChatGPT, GitLab, Google Cloud and Honeycomb. Products are named only as examples, and any tool that does the same job counts. [tools.md](skills/baseline/references/tools.md) lists the terms the baseline uses, such as *change request* for a pull request or merge request, with common tools for each.
 
 Where a skill needs commands or files, it has them for GitHub and GitLab, and says what to look for on other platforms.
 
@@ -72,7 +72,7 @@ Where a skill needs commands or files, it has them for GitHub and GitLab, and sa
 
 The full decisions, with their reasons and levels, are in [decisions.md](skills/baseline/references/decisions.md). They're plain Markdown, so they're just as useful to read, paste into an assistant's instructions or adapt for a team as they are as skills.
 
-## You're accountable, not the AI
+## The person building it is accountable
 
 The skills help the AI follow the baseline: set up a repository, write the tests, pin the CI components, add the telemetry. But the person building the project is responsible for making sure the decisions are followed. That means reading the diff, deciding what gets merged, and checking now and then which level each decision is actually at. The skills are written so the AI recommends and prepares, and leaves merging, releasing and changing the rules to you.
 

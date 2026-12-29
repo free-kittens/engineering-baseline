@@ -12,7 +12,7 @@ description: Backups, recovery, incidents and learning from failure for the engi
 1. **List what isn't in Git.** Infrastructure state, databases and volumes, secrets and their files, uploaded content, the runner's configuration. Ask the person about anything the repo can't show.
 2. **Back each one up off the device.** A script in the repo that copies it to another machine or object storage, with encrypted output where the data is sensitive. Secrets are backed up only in encrypted form.
 3. **Write the rebuild in the README:** from a new machine, what to install, which backups to restore, in what order, and how to check it worked. Cover data, infrastructure and credentials, and what depends on this project. Point out single points of failure, such as a runner, its state and its services all on one machine.
-4. **Try it, at least once a year.** Restore to a scratch location or a spare machine and check the result. A backup that has never been restored is a hope, not a backup. Record the date of the last successful restore in the README, and update the plan when something new is added.
+4. **Try it, at least once a year.** Restore to a scratch location or a spare machine and check the result. A backup that has never been restored might not work. Record the date of the last successful restore in the README, and update the plan when something new is added.
 5. **Plan for not getting it back (Lead).** Say what happens if it can't be restored in a reasonable time: what the people using it do instead, and what's rebuilt first.
 
 Levels:

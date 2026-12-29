@@ -33,7 +33,7 @@ Some hosts enforce branch protection only on public repos or paid plans. If it i
 
 ## 3. Pin everything (BL-03)
 
-- **CI components** (GitHub Actions, GitLab CI/CD components and `include:` templates, Bitbucket pipes): reference them by full commit SHA with the version in a comment, never by tag or branch. Check that the SHA belongs to a release of the component's own repo.
+- **CI components** (GitHub Actions, GitLab CI/CD components and `include:` templates, Bitbucket pipes): reference them by full commit SHA with the version in a comment, since tags and branches can be moved. Check that the SHA belongs to a release of the component's own repo.
 - **Images:** `name:version@sha256:<digest>` in every Dockerfile `FROM`, Compose `image:` and CI `image:`. Never `latest` or a bare name; replace them with the version they point to today. Get the digest of the multi-arch index with `docker buildx imagetools inspect <image>:<version> --format '{{json .Manifest}}' | jq -r .digest`.
 - **Packages:** commit the lock file (`go.sum`, `package-lock.json`, `uv.lock`, `poetry.lock`, `requirements.txt` with hashes, `.terraform.lock.hcl`).
 - **CI permissions:** give each job only the permissions and tokens it needs, and don't let jobs that run code from change requests see deploy credentials.

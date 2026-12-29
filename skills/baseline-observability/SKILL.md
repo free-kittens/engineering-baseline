@@ -7,7 +7,7 @@ description: Observability for the engineering baseline (BL-09) - what we create
 
 **Decision:** what we create or change, we observe. Everything that runs reports whether it's working and what it's doing, and someone is told when it isn't.
 
-When the AI does the heavy lifting, the person runs code they only partly understand. The diff says what the code is supposed to do and the tests cover the cases someone thought of, but only the telemetry shows what it actually does once it's running. So observing a change is part of making it, not a project for later.
+When the AI does the heavy lifting, the person runs code they only partly understand. The diff says what the code is supposed to do and the tests cover the cases someone thought of, but only the telemetry shows what it actually does once it's running. So observing a change is part of making it.
 
 ## With every change
 
@@ -23,17 +23,17 @@ When the AI does the heavy lifting, the person runs code they only partly unders
 
 ## Going deeper
 
-This skill decides what to observe and checks that it's there. For how, in the project's language, Collector or semantic conventions, use [OllyGarden's OpenTelemetry skills](https://github.com/ollygarden/opentelemetry-agent-skills) if they're installed (`otel-go`, `otel-python`, `otel-collector`, `otel-semantic-conventions`, `otel-cicd` and others). They look up current upstream docs instead of relying on what the model remembers, which matters for a project that changes as fast as OpenTelemetry. See [related-skills.md](../baseline/references/related-skills.md) for how to install them.
+This skill decides what to observe and checks that it's there. For how, in the project's language, Collector or semantic conventions, use [OllyGarden's OpenTelemetry skills](https://github.com/ollygarden/opentelemetry-agent-skills) if they're installed (`otel-go`, `otel-python`, `otel-collector`, `otel-semantic-conventions`, `otel-cicd` and others). They look up current upstream docs, which matters for a project that changes as fast as OpenTelemetry. See [related-skills.md](../baseline/references/related-skills.md) for how to install them.
 
 ## After a deploy
 
-Check the telemetry, not just the deploy status. Did the change do what it should, did the error rate or latency move, and did anything else change that shouldn't have? Say what was checked. If nothing can show it, that's the next thing to add.
+Check the telemetry as well as the deploy status. Did the change do what it should, did the error rate or latency move, and did anything else change that shouldn't have? Say what was checked. If nothing can show it, that's the next thing to add.
 
 A deploy that restarts a service waits until the service reports ready before it's marked as done.
 
 ## Alerts
 
-- Alert on symptoms a user would notice (it's down, it's failing, it's slow, the job didn't run), not on every cause.
+- Alert on symptoms a user would notice: it's down, it's failing, it's slow, the job didn't run.
 - Every alert says what's wrong and what to check first.
 - A "didn't run" or "no data" alert for every scheduled job and every exporter, since silence looks the same as health.
 - Keep alert rules in the repo, and test them where the tool allows it (`promtool test rules`).

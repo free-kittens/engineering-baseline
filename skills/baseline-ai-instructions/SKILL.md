@@ -1,6 +1,6 @@
 ---
 name: baseline-ai-instructions
-description: Instructions for the AI in the engineering baseline (BL-12) - write a repository's conventions, decisions and their reasons into AGENTS.md (or the assistant's own file, such as CLAUDE.md, copilot-instructions.md or GEMINI.md), keep lessons there, and enforce the rules that must not be broken with branch protection, CI and hooks instead of trusting instructions alone. Use when setting up a new repo for AI-assisted work, when the AI keeps repeating a mistake, when a decision is made that the next session needs to know, or when asked to add a guardrail or hook.
+description: Instructions for the AI in the engineering baseline (BL-12) - write a repository's conventions, decisions and their reasons into AGENTS.md (or the assistant's own file, such as CLAUDE.md, copilot-instructions.md or GEMINI.md), keep lessons there, and enforce the rules that must not be broken with branch protection, CI and hooks as well. Use when setting up a new repo for AI-assisted work, when the AI keeps repeating a mistake, when a decision is made that the next session needs to know, or when asked to add a guardrail or hook.
 ---
 
 # Instructions for the AI (BL-12)
@@ -13,7 +13,7 @@ The person stays accountable for the baseline. Skills and instructions help them
 
 ## The repo's instructions
 
-Every repo has an `AGENTS.md` at the root, which many assistants read (Codex, Copilot, Cursor, Gemini CLI and others). If an assistant reads its own file instead, keep one source and point to it: Claude Code's `CLAUDE.md` can contain just `@AGENTS.md`, and other tools can be configured or given a one-line file that says to read `AGENTS.md`. Start from [templates/AGENTS.md](templates/AGENTS.md) and fill it in from the repo itself, then ask the person to check it. Keep it short: what someone would get wrong without it, not what the code already says.
+Every repo has an `AGENTS.md` at the root, which many assistants read (Codex, Copilot, Cursor, Gemini CLI and others). If an assistant reads its own file instead, keep one source and point to it: Claude Code's `CLAUDE.md` can contain just `@AGENTS.md`, and other tools can be configured or given a one-line file that says to read `AGENTS.md`. Start from [templates/AGENTS.md](templates/AGENTS.md) and fill it in from the repo itself, then ask the person to check it. Keep it short: what someone would get wrong without it. The code already says the rest.
 
 It contains:
 

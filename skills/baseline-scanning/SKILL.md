@@ -7,7 +7,7 @@ description: Vulnerability and license scanning for the engineering baseline (BL
 
 **Decision:** what actually runs is scanned for known vulnerabilities on a schedule, the critical ones that have a fix get fixed, and the licenses of dependencies are checked against what the project allows.
 
-An update bot only knows about the dependencies it can see in manifests. Most findings in a small project are in the container images it's built on, so scan what is deployed, not only the source.
+An update bot only knows about the dependencies it can see in manifests. Most findings in a small project are in the container images it's built on, so scan what is deployed as well as the source.
 
 ## Set it up
 
@@ -26,7 +26,7 @@ Private images need a registry login in the job, with a token that can only read
 
 An SBOM (software bill of materials) lists everything in a build, with versions and licenses. Make one for every image that's built, keep it, and scan the SBOM again every day: a vulnerability published tomorrow is found without rebuilding or pulling anything.
 
-[templates/.github/workflows/sbom-scan.yml](templates/.github/workflows/sbom-scan.yml) does this with Anchore's tools: [Syft](https://github.com/anchore/syft) makes a CycloneDX SBOM of the repo and each image in `IMAGES`, [Grype](https://github.com/anchore/grype) scans each SBOM and fails on fixable criticals, [grant](https://github.com/anchore/grant) checks the licenses, and the SBOMs are kept as an artifact. The binaries are checked against the SHA-256 from each release's checksums file. Use it alongside osv-scanner or instead of it; running two scanners finds a bit more, at the price of triaging the same finding twice. On GitLab, run the same commands in a scheduled job. Trivy can do all three jobs on its own (`trivy image --format cyclonedx`, `trivy sbom`, `--scanners license`).
+[templates/.github/workflows/sbom-scan.yml](templates/.github/workflows/sbom-scan.yml) does this with Anchore's tools: [Syft](https://github.com/anchore/syft) makes a CycloneDX SBOM of the repo and each image in `IMAGES`, [Grype](https://github.com/anchore/grype) scans each SBOM and fails on fixable criticals, [grant](https://github.com/anchore/grant) checks the licenses, and the SBOMs are kept as an artifact. The binaries are checked against the SHA-256 from each release's checksums file. Use it alongside osv-scanner or on its own; running two scanners finds a bit more, at the price of triaging the same finding twice. On GitLab, run the same commands in a scheduled job. Trivy can do all three jobs on its own (`trivy image --format cyclonedx`, `trivy sbom`, `--scanners license`).
 
 When the project publishes images or releases, attach the SBOM to them (`syft ... -o spdx-json`, or BuildKit's `--sbom=true`) so others can scan them too (BL-03 Lead).
 
@@ -34,10 +34,10 @@ When the project publishes images or releases, attach the SBOM to them (`syft ..
 
 An AI adds dependencies without reading their licenses, and so do most people. Decide which licenses the project accepts, write them down, and let CI check them:
 
-- Start from [templates/.grant.yaml](templates/.grant.yaml), an allow list of permissive licenses. A project that is never distributed can usually accept more, and one that is sold or shipped to customers may need less; that's the person's decision, not the AI's, so write the reason in `AGENTS.md`.
+- Start from [templates/.grant.yaml](templates/.grant.yaml), an allow list of permissive licenses. A project that is never distributed can usually accept more, and one that is sold or shipped to customers may need less; the person decides, and the reason goes in `AGENTS.md`.
 - Check every change request that adds a dependency: GitHub's [dependency-review-action](https://github.com/actions/dependency-review-action) with `allow-licenses`, GitLab's license approval policies, or grant or Trivy on the SBOM in any CI.
 - Language tools work too: `go-licenses check`, `pip-licenses --allow-only`, `license-checker --onlyAllow` (npm), `cargo deny check licenses`.
-- A dependency with no license, or an unknown one, is a question for the person, not something to ignore. Ignore a package only with a reason, in `ignore-packages`.
+- A dependency with no license, or an unknown one, is a question for the person. Ignore a package only with a reason, in `ignore-packages`.
 
 The license checks are about dependencies. The project's own license is chosen in `baseline-repo`.
 
@@ -49,7 +49,7 @@ The license checks are about dependencies. The project's own license is chosen i
    - a dependency: bump it, or let the update bot's change request through;
    - a base image: bump to a patched tag, or add `RUN apk upgrade --no-cache` (Alpine) or `apt-get upgrade` after the pinned `FROM` so every build picks up the distribution's fixes;
    - a bloated image: use a multi-stage build so build tools (git, compilers, curl) aren't in the final image.
-4. If it can't be fixed or doesn't apply, ignore it with a reason and an expiry date in `osv-scanner.toml`, never silently:
+4. If it can't be fixed or doesn't apply, ignore it with a reason and an expiry date in `osv-scanner.toml`:
 
    ```toml
    [[IgnoredVulns]]
