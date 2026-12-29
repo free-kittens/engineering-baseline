@@ -1,0 +1,43 @@
+# Checks every merge request (BL-06): the title and each commit follow
+# Conventional Commits. If the CI/CD variable BLOCKED_EMAIL_PATTERN is set (an
+# extended regex such as '@example\.com$'), commits whose author or committer
+# matches it fail too. Include it from .gitlab-ci.yml.
+commits:
+  stage: test
+  image: alpine:3.23@sha256:469c9ea410b9215eaee7976ba6c0639039b444be8e5d638f7abbada189971eb2
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+  variables:
+    GIT_DEPTH: 0
+  script:
+    - apk add --no-cache git bash grep > /dev/null
+    - |
+      bash -eu <<'EOF'
+      pattern='^(feat|fix|docs|test|ci|build|refactor|perf|style|chore|revert)(\([a-z0-9._/-]+\))?!?: .+'
+      bad=0
+      if ! printf '%s\n' "$CI_MERGE_REQUEST_TITLE" | grep -Eq "$pattern"; then
+        echo "The merge request title is not a Conventional Commit: $CI_MERGE_REQUEST_TITLE"
+        bad=1
+      fi
+      while IFS=$'\t' read -r sha author committer subject; do
+        if [ -n "${BLOCKED_EMAIL_PATTERN:-}" ]; then
+          for email in "$author" "$committer"; do
+            if printf '%s\n' "$email" | grep -Eiq "$BLOCKED_EMAIL_PATTERN"; then
+              echo "Commit $sha has an email address matching BLOCKED_EMAIL_PATTERN."
+              bad=1
+              break
+            fi
+          done
+        fi
+        case "$subject" in "Merge "*) continue ;; esac
+        if ! printf '%s\n' "$subject" | grep -Eq "$pattern"; then
+          echo "Commit $sha is not a Conventional Commit: $subject"
+          bad=1
+        fi
+      done < <(git log --format=$'%h\t%ae\t%ce\t%s' "$CI_MERGE_REQUEST_DIFF_BASE_SHA..$CI_COMMIT_SHA")
+      if [ "$bad" = 1 ]; then
+        echo "Messages: <type>(<scope>): <summary>, for example 'feat: add the export command'."
+        exit 1
+      fi
+      echo "All good."
+      EOF

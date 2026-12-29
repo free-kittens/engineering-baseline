@@ -1,5 +1,6 @@
-# Checks every pull request (BL-02): the skills' front matter and links, the
-# workflows and workflow templates with actionlint, and the hook's unit tests.
+# Checks every pull request (BL-02): the skills' front matter and links, YAML
+# and JSON, the workflows and workflow templates with actionlint, and the
+# hook's unit tests.
 name: validate
 
 on:
@@ -25,6 +26,11 @@ jobs:
 
       - name: Skills
         run: python3 scripts/check-skills.py
+
+      - name: YAML and JSON
+        run: |
+          pipx run yamllint==1.37.1 -d relaxed .github skills
+          find skills -name '*.json' -exec python3 -m json.tool {} \; > /dev/null
 
       - name: Hook tests
         run: python3 skills/baseline-ai-instructions/hooks/test_guard_merge.py

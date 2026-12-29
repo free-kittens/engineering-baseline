@@ -12,14 +12,14 @@ When the AI does the heavy lifting, the person runs code they only partly unders
 ## With every change
 
 - **Ask how we'll know it works.** Before writing code, say what will show that the change is working in production, and what would show that it isn't.
-- **Instrument in the same pull request.** New code comes with its telemetry:
+- **Instrument in the same change request.** New code comes with its telemetry:
   - a service or endpoint: request count, errors and duration, labeled by route and status;
   - a job or script: when it ran, whether it succeeded, how long it took and how much it did;
   - an integration with something else: calls, errors and latency of the dependency;
   - anything with a queue, cache or limit: how full it is.
 - **Prefer standards.** [OpenTelemetry](https://opentelemetry.io) for traces, metrics and logs; Prometheus conventions for metric names (`_total`, `_seconds`, base units) and low-cardinality labels. Never put user data, IDs or secrets in labels or logs.
 - **Logs are structured** (JSON or logfmt) with a level, a message and the fields that explain it.
-- **Describe it in the pull request:** which signals were added, what normal looks like, and which query or dashboard shows it.
+- **Describe it in the change request:** which signals were added, what normal looks like, and which query or dashboard shows it.
 
 ## After a deploy
 
@@ -36,7 +36,7 @@ A deploy that restarts a service waits until the service reports ready before it
 
 ## The deploys themselves (Lead)
 
-CI runs are worth observing too: how long they take, which step failed, how often a deploy is rolled back. Sending workflow runs as traces (the run, its jobs and its steps as spans) to the same backend makes slow and flaky pipelines visible.
+CI runs are worth observing too: how long they take, which step failed, how often a deploy is rolled back. Sending pipeline runs as traces (the run, its jobs and its steps as spans) to the same backend makes slow and flaky pipelines visible, with OpenTelemetry's CI/CD conventions or the backend's own CI integration.
 
 ## Levels
 

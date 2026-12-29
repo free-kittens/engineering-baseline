@@ -4,21 +4,23 @@
 
 This project follows the engineering baseline (BL-01 to BL-12). The person who owns it is accountable for it; the AI helps.
 
+This file is for every AI assistant used here. Tool-specific files (`CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md`) only point to it.
+
 ## Commands
 
 - Build: `<command>`
 - Test: `<command>`
 - Lint: `<command>`
 - Run locally: `<command>`
-- Deploy: merging to `main` runs `<workflow>`. Never deploy by hand.
+- Deploy: merging to `main` runs `<pipeline or job>`. Never deploy by hand.
 
 ## Conventions
 
-- Every change is a pull request. Never merge, never push to `main`.
-- Pull request titles and commits follow Conventional Commits: `<type>(<scope>): <summary>`.
-- New or changed logic comes with unit tests in the same pull request.
+- Every change is a change request. Never merge, never push to `main`.
+- Change request titles and commits follow Conventional Commits: `<type>(<scope>): <summary>`.
+- New or changed logic comes with unit tests in the same change request.
 - New or changed behavior comes with the telemetry that shows it working, and is checked after deploy.
-- Actions are pinned to a commit SHA, images to a digest.
+- CI components are pinned to a commit SHA, images to a digest.
 - Add a line to `CHANGELOG.md` under `## [Unreleased]` for anything a user would notice.
 
 ## Never

@@ -1,6 +1,6 @@
 ---
 name: baseline-ai-instructions
-description: Instructions for the AI in the engineering baseline (BL-12) - write a repository's conventions, decisions and their reasons into CLAUDE.md or AGENTS.md, keep lessons there, and enforce the rules that must not be broken with hooks and CI instead of trusting instructions alone. Use when setting up a new repo for AI-assisted work, when the AI keeps repeating a mistake, when a decision is made that the next session needs to know, or when asked to add a guardrail or hook.
+description: Instructions for the AI in the engineering baseline (BL-12) - write a repository's conventions, decisions and their reasons into AGENTS.md (or the assistant's own file, such as CLAUDE.md, copilot-instructions.md or GEMINI.md), keep lessons there, and enforce the rules that must not be broken with branch protection, CI and hooks instead of trusting instructions alone. Use when setting up a new repo for AI-assisted work, when the AI keeps repeating a mistake, when a decision is made that the next session needs to know, or when asked to add a guardrail or hook.
 ---
 
 # Instructions for the AI (BL-12)
@@ -13,7 +13,7 @@ The person stays accountable for the baseline. Skills and instructions help them
 
 ## The repo's instructions
 
-Every repo has a `CLAUDE.md` (or `AGENTS.md`, if other tools are used too) at the root. Start from [templates/CLAUDE.md](templates/CLAUDE.md) and fill it in from the repo itself, then ask the person to check it. Keep it short: what someone would get wrong without it, not what the code already says.
+Every repo has an `AGENTS.md` at the root, which many assistants read (Codex, Copilot, Cursor, Gemini CLI and others). If an assistant reads its own file instead, keep one source and point to it: Claude Code's `CLAUDE.md` can contain just `@AGENTS.md`, and other tools can be configured or given a one-line file that says to read `AGENTS.md`. Start from [templates/AGENTS.md](templates/AGENTS.md) and fill it in from the repo itself, then ask the person to check it. Keep it short: what someone would get wrong without it, not what the code already says.
 
 It contains:
 
@@ -25,7 +25,7 @@ It contains:
 
 ## Decisions
 
-When a decision is made that the next session needs to know, write it down where the AI will find it, with the reason and the date. A small decision is one line in `CLAUDE.md`. A larger one gets a short record in `docs/decisions/NNNN-title.md`: context, decision, consequences, alternatives considered. Update or replace a decision when the context changes; don't let two contradict each other.
+When a decision is made that the next session needs to know, write it down where the AI will find it, with the reason and the date. A small decision is one line in `AGENTS.md`. A larger one gets a short record in `docs/decisions/NNNN-title.md`: context, decision, consequences, alternatives considered. Update or replace a decision when the context changes; don't let two contradict each other.
 
 ## Enforce what matters
 
@@ -33,13 +33,17 @@ For every rule where a mistake is expensive, add a check that doesn't depend on 
 
 | Rule | Enforced by |
 | --- | --- |
-| A person merges pull requests | Ruleset on `main` (`baseline-repo`) and [hooks/guard-merge.py](hooks/guard-merge.py) |
-| Conventional Commits | The commits workflow (`baseline-repo`) |
-| Tests pass | Required status checks (`baseline-testing`) |
+| A person merges change requests | Branch protection on `main` (`baseline-repo`), and a hook where the assistant supports one |
+| Conventional Commits | The commit check in CI (`baseline-repo`) |
+| Tests pass | Required checks (`baseline-testing`) |
 | No secrets in the repo | Secret scanning with push protection (`baseline-secrets`) |
-| The right git identity | A hook or the commits workflow's `BLOCKED_EMAIL_PATTERN` |
+| The right git identity | A hook, or the commit check's `BLOCKED_EMAIL_PATTERN` |
 
-`hooks/guard-merge.py` is a Claude Code `PreToolUse` hook that blocks `gh pr merge`, pushes to `main` or `master`, force pushes and deleting or moving remote refs. Install it by copying it to `~/.claude/hooks/` and adding it to `~/.claude/settings.json` (or the project's `.claude/settings.json`):
+The code host and CI are the controls that work whatever assistant is used, so they come first. Hooks add a second line on the person's own machine, and stop a mistake before it reaches the code host.
+
+[hooks/guard-merge.py](hooks/guard-merge.py) blocks merging change requests (`gh pr merge`, `glab mr merge` and the GitHub and GitLab merge APIs), pushes to `main` or `master`, force pushes and deleting or moving remote refs. It reads a command as JSON on stdin and exits with 2 to block it, which is how Claude Code's `PreToolUse` hooks work. Assistants with a similar pre-command hook can call it the same way, perhaps with a small wrapper; for those without hooks, rely on branch protection and the assistant's own permission settings.
+
+In Claude Code, copy it to `~/.claude/hooks/` and add it to `~/.claude/settings.json` (or the project's `.claude/settings.json`):
 
 ```json
 {
@@ -51,16 +55,16 @@ For every rule where a mistake is expensive, add a check that doesn't depend on 
 }
 ```
 
-With the hook installed, the person makes the first push to a new repo's `main` and merges every pull request. That's the point.
+With the hook installed, the person makes the first push to a new repo's `main` and merges every change request. That's the point.
 
-Never weaken or remove a hook, a ruleset or a required check to get a task done. Say what it blocked and let the person decide.
+Never weaken or remove a hook, branch protection or a required check to get a task done. Say what it blocked and let the person decide.
 
 ## Reusable skills
 
-When the same setup is done in a second repo, write it down as a skill instead of explaining it again. These baseline skills are an example: they live in a repo of their own, with their own pull requests, tests and changelog.
+When the same setup is done in a second repo, write it down once so it can be reused: as a skill (the `SKILL.md` format is read by several assistants), a template repository, or a shared instructions file. These baseline skills are an example: they live in a repo of their own, with their own change requests, tests and changelog.
 
 ## Levels
 
 - **Learn:** the conventions are explained again in every session.
 - **Practice:** each repo has instructions for the AI with its conventions, and decisions are written down with their reasons.
-- **Lead:** the setup is a reusable skill, and the rules that must not be broken are enforced by hooks and CI.
+- **Lead:** the setup is reusable (skills, templates or a starter repo), and the rules that must not be broken are enforced by branch protection, CI and, where the assistant has them, hooks.

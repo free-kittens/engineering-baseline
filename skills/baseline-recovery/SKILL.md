@@ -40,7 +40,7 @@ After an outage, a failed deploy or a bug that hurt:
 1. **Fix it first.** Write down only what's needed to fix it while it's happening: times, what was seen, what was tried.
 2. **Write it up**, blameless and short, from [templates/post-mortem.md](templates/post-mortem.md): what happened, the impact, the cause as far as it's known (say "suspected" when it isn't proven), what fixed it, and what changes so it doesn't happen again.
 3. **Make the lesson stick.** Every write-up ends with at least one change in the repo: a test that reproduces it (BL-02), an alert that would have caught it sooner (BL-09), a check in CI, or a line in the AI's instructions (BL-12). The next AI session has no memory of this one, so a lesson that isn't written where it reads will be repeated.
-4. **Keep it where people look:** `docs/post-mortems/YYYY-MM-DD-<name>.md`, linked from the issue or pull request that fixed it.
+4. **Keep it where people look:** `docs/post-mortems/YYYY-MM-DD-<name>.md`, linked from the issue or change request that fixed it.
 
 Don't speculate about causes as if they were facts, and don't blame a person, including the one asking.
 

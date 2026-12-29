@@ -45,11 +45,15 @@ class GuardMergeTest(unittest.TestCase):
         self.assertBlocked("gh pr merge 12 --squash")
         self.assertBlocked("gh api -X PUT repos/o/r/pulls/12/merge")
         self.assertBlocked("cd /tmp && gh pr merge --auto")
+        self.assertBlocked("glab mr merge 7 --squash")
+        self.assertBlocked("glab api -X PUT projects/1/merge_requests/7/merge")
 
     def test_opening_and_reading_pull_requests_is_allowed(self):
         self.assertAllowed("gh pr create --fill")
         self.assertAllowed("gh pr view 12 && gh pr checks 12")
         self.assertAllowed("gh api repos/o/r/pulls/12")
+        self.assertAllowed("glab mr create --fill")
+        self.assertAllowed("glab api projects/1/merge_requests/7")
 
     def test_push_to_main_is_blocked(self):
         self.checkout("feature")

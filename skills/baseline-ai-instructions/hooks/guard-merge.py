@@ -4,13 +4,16 @@
 The AI may open pull requests, but a person merges them. This hook blocks
 Bash commands that would get around that:
 
-- gh pr merge, and merging through the API (gh api .../merge or .../merges)
+- gh pr merge and glab mr merge, and merging through the GitHub or GitLab API
 - git push to main or master, explicitly or from a checkout of them
 - git push --force (use --force-with-lease on your own branch instead)
 - deleting or moving remote tags (git push --delete, git push origin :refs/tags/...)
 
-Exit code 2 blocks the call and shows the reason to the AI. Install it in
-~/.claude/settings.json or a project's .claude/settings.json:
+It reads the command as JSON on stdin ({"tool_name": "Bash", "tool_input":
+{"command": ...}, "cwd": ...}) and exits with 2 to block it, as Claude Code's
+PreToolUse hooks expect. Other assistants with pre-command hooks can call it
+the same way. In Claude Code, add it to ~/.claude/settings.json or a
+project's .claude/settings.json:
 
   "hooks": {"PreToolUse": [{"matcher": "Bash", "hooks": [
     {"type": "command", "command": "python3 ~/.claude/hooks/guard-merge.py"}]}]}
@@ -81,10 +84,11 @@ def main():
     base = data.get("cwd") or os.getcwd()
     reasons = []
     for cwd, words in commands(command, base):
-        if words[:3] == ["gh", "pr", "merge"]:
-            reasons.append("gh pr merge is blocked: a person merges pull requests.")
-        elif words[:2] == ["gh", "api"] and any(re.search(r"/pulls/\d+/merge\b|/merges\b", w) for w in words):
-            reasons.append("Merging through the GitHub API is blocked: a person merges pull requests.")
+        if words[:3] in (["gh", "pr", "merge"], ["glab", "mr", "merge"]):
+            reasons.append(f"{' '.join(words[:3])} is blocked: a person merges change requests.")
+        elif words[0] in ("gh", "glab", "curl") and any(
+                re.search(r"/pulls/\d+/merge\b|/merges\b|/merge_requests/\d+/merge\b", w) for w in words):
+            reasons.append("Merging through the API is blocked: a person merges change requests.")
         elif words[0] == "git":
             i = 1
             while i < len(words) and words[i].startswith("-"):
