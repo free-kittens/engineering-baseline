@@ -1,0 +1,25 @@
+# Builds and tests on every merge request and on main (BL-02). Keep the job
+# for the project's language and delete the other. Pin the images by digest:
+# docker buildx imagetools inspect <image>:<tag> --format '{{json .Manifest}}'
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+test-go:
+  stage: test
+  image: golang:<version>@sha256:<digest>
+  timeout: 15 minutes
+  script:
+    - go build ./...
+    - go vet ./...
+    - go test -race -count=1 ./...
+
+test-python:
+  stage: test
+  image: python:<version>@sha256:<digest>
+  timeout: 15 minutes
+  script:
+    - pip install -r requirements.txt -r requirements-dev.txt
+    - ruff check .
+    - pytest

@@ -1,0 +1,35 @@
+# Keeps pinned actions, images and packages up to date (BL-04). Pull request
+# titles follow Conventional Commits, e.g. "ci(deps): bump actions/checkout".
+# Keep one block per ecosystem the repo has (gomod, pip, npm, docker,
+# docker-compose, terraform, ...) and delete the ones it doesn't.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: ci
+      include: scope
+    groups:
+      actions:
+        patterns: ["*"]
+
+  - package-ecosystem: gomod # or pip, npm, cargo, ...
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: build
+      include: scope
+    groups:
+      dependencies:
+        patterns: ["*"]
+
+  - package-ecosystem: docker # only if there is a Dockerfile
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: build
+      include: scope

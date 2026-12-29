@@ -1,0 +1,51 @@
+# Checks every pull request (BL-02): the skills' front matter and links, YAML
+# and JSON, the workflows and workflow templates with actionlint, and the
+# hook's unit tests.
+name: validate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+env:
+  ACTIONLINT_VERSION: 1.7.12
+  ACTIONLINT_SHA256: 8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8 # actionlint_1.7.12_linux_amd64.tar.gz
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Skills
+        run: python3 scripts/check-skills.py
+
+      - name: YAML and JSON
+        run: |
+          pipx run yamllint==1.37.1 -d relaxed .github skills
+          find skills -name '*.json' -exec python3 -m json.tool {} \; > /dev/null
+
+      - name: README banner is up to date
+        run: python3 scripts/banner.py --check
+
+      - name: Hook tests
+        run: python3 skills/baseline-ai-instructions/hooks/test_guard_merge.py
+
+      - name: Install actionlint
+        run: |
+          archive="actionlint_${ACTIONLINT_VERSION}_linux_amd64.tar.gz"
+          curl -fsSL -o "$RUNNER_TEMP/$archive" \
+            "https://github.com/rhysd/actionlint/releases/download/v${ACTIONLINT_VERSION}/$archive"
+          echo "$ACTIONLINT_SHA256  $RUNNER_TEMP/$archive" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/$archive" -C "$RUNNER_TEMP" actionlint
+
+      - name: Workflows and templates
+        run: |
+          "$RUNNER_TEMP/actionlint" -color .github/workflows/*.yml skills/*/templates/.github/workflows/*.yml

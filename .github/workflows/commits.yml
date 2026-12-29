@@ -1,0 +1,58 @@
+# Checks every pull request (BL-06): the title and each commit follow
+# Conventional Commits. If the repository variable BLOCKED_EMAIL_PATTERN is
+# set (an extended regex such as '@example\.com$'), commits whose author or
+# committer matches it fail too, for keeping work and personal identities
+# apart.
+name: commits
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check title, messages and identities
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+          BLOCKED: ${{ vars.BLOCKED_EMAIL_PATTERN }}
+        run: |
+          pattern='^(feat|fix|docs|test|ci|build|refactor|perf|style|chore|revert)(\([a-z0-9._/-]+\))?!?: .+'
+          bad=0
+          if ! printf '%s\n' "$TITLE" | grep -Eq "$pattern"; then
+            echo "::error::The pull request title is not a Conventional Commit: $TITLE"
+            bad=1
+          fi
+          while IFS=$'\t' read -r sha author committer subject; do
+            if [ -n "$BLOCKED" ]; then
+              for email in "$author" "$committer"; do
+                if printf '%s\n' "$email" | grep -Eiq "$BLOCKED"; then
+                  echo "::error::Commit $sha has an email address matching BLOCKED_EMAIL_PATTERN."
+                  bad=1
+                  break
+                fi
+              done
+            fi
+            case "$subject" in "Merge "*) continue ;; esac
+            if ! printf '%s\n' "$subject" | grep -Eq "$pattern"; then
+              echo "::error::Commit $sha is not a Conventional Commit: $subject"
+              bad=1
+            fi
+          done < <(git log --format=$'%h\t%ae\t%ce\t%s' "$BASE..$HEAD")
+          if [ "$bad" = 1 ]; then
+            echo "Messages: <type>(<scope>): <summary>, for example 'feat: add the export command'."
+            echo "Identity: git rebase $BASE --exec 'git commit --amend --no-edit --reset-author', then force-push."
+            exit 1
+          fi
+          echo "All good."
