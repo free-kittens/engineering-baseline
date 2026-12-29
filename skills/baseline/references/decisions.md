@@ -2,7 +2,7 @@
 
 Twelve decisions for a project built with an AI assistant. Each has a reason, what happens without it, and three levels. **Practice is the baseline.** Lead is for where it matters most to the project. Learn is where everyone starts.
 
-The decisions are about practices, not products. Tools are named only as examples, and any tool that does the same job is just as good. See [tools.md](tools.md) for the terms used here and common tools for each.
+The decisions describe practices. Tools are named only as examples, and any tool that does the same job is just as good. See [tools.md](tools.md) for the terms used here and common tools for each.
 
 The person building the project is accountable for the baseline. The AI does much of the work, but it can't be responsible for it.
 
@@ -65,7 +65,7 @@ Dependencies are updated continuously, in small change requests that a bot opens
 
 What actually runs is scanned for known vulnerabilities on a schedule, the critical ones that have a fix get fixed, and the licenses of dependencies are checked against what the project allows.
 
-**Why:** the update bot sees the dependencies in manifests, not everything inside a container image or on a server, and nobody reads the license of every package an AI adds. **Without it**, the vulnerabilities are still there, you just don't know about them, and a dependency's license can quietly conflict with how the project is used or shared.
+**Why:** the update bot sees the dependencies in manifests, which leaves out much of what's inside a container image or on a server, and nobody reads the license of every package an AI adds. **Without it**, the vulnerabilities are still there, you just don't know about them, and a dependency's license can quietly conflict with how the project is used or shared.
 
 - **Learn:** the update bot's alerts are the only scanning, and nobody has looked at the licenses.
 - **Practice:** a scheduled scan of the repo and of what is deployed, with an alert for critical vulnerabilities that can be fixed, and a CI check of new dependencies' licenses against a list of allowed licenses.
@@ -83,7 +83,7 @@ Commits follow Conventional Commits, and releases follow semantic versioning.
 
 ## BL-07 Infrastructure and deployments as code
 
-Servers, networks, DNS and the services on them are described in code, changed by change request, planned before they're applied, and deployed by automation, not by hand.
+Servers, networks, DNS and the services on them are described in code, changed by change request, planned before they're applied, and deployed by automation.
 
 **Why:** nobody, human or AI, can review a click in a web console or a command typed on a server. **Without it**, the AI is changing things you can't see, and so are you, and only the person who did it last knows how to deploy.
 

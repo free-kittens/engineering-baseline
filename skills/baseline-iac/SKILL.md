@@ -5,7 +5,7 @@ description: Infrastructure and deployments as code for the engineering baseline
 
 # Infrastructure and deployments as code (BL-07)
 
-**Decision:** servers, networks, DNS and the services on them are described in code, changed by change request, planned before they're applied, and deployed by automation, not by hand.
+**Decision:** servers, networks, DNS and the services on them are described in code, changed by change request, planned before they're applied, and deployed by automation.
 
 Nobody can review a click in a web interface, and the AI can't either. If something can be configured from code, configure it from code, and don't change it by hand behind Git's back.
 
@@ -31,14 +31,14 @@ The commands below are OpenTofu's; every infrastructure-as-code tool has the sam
 - **Merge to `main`:** apply the reviewed change. Use the CI platform's protected environments if the person wants a final approval.
 - **Schedule:** a nightly `plan -detailed-exitcode` that fails on drift, so changes made by hand are noticed (Lead).
 
-If the CI platform's hosted runners can't reach the infrastructure (a home network, a private network), use a self-hosted runner inside it that connects out to the CI platform, rather than opening the firewall. A self-hosted runner must **never** run jobs for a public repository: anyone who can open a pull request could run code on it.
+If the CI platform's hosted runners can't reach the infrastructure (a home network, a private network), use a self-hosted runner inside it that connects out to the CI platform, so the firewall stays closed. A self-hosted runner must **never** run jobs for a public repository: anyone who can open a pull request could run code on it.
 
 ## Deployments
 
-- **Merging deploys.** A deploy is a CI job triggered by a change on `main`, not a command someone types on a server. Anyone who can merge can deploy, and nobody needs to remember the steps.
+- **Merging deploys.** A deploy is a CI job triggered by a change on `main`. Anyone who can merge can deploy, and nobody needs to remember the steps.
 - **Rolling back is a revert.** Revert the change request and merge it; the same pipeline deploys the previous state. If that isn't possible for something (a database migration), say so in the change request before it's merged.
 - **Record every deploy.** Use the CI platform's environments or deployments (`environment:` on the job in both GitHub Actions and GitLab CI), a GitOps tool such as Argo CD, or an event in the observability backend, so there's a history of what was deployed where and when.
-- **Deploy small and often.** A deploy is routine, not an event to schedule around.
+- **Deploy small and often.** A deploy is routine.
 - **Know how often a deploy fails (Lead).** Count failed and rolled-back deploys against all deploys, from the deploy records or from the deploys' own telemetry (`baseline-observability`).
 
 ## Scanning the code (Lead)

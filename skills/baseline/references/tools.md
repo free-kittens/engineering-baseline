@@ -1,6 +1,6 @@
 # Terms and tools
 
-The baseline names practices, not products. These are the terms it uses and some tools that fill each role. They're examples, not recommendations, and the list isn't complete. Use what the project already has.
+The baseline names practices. These are the terms it uses and some tools that fill each role. The tools are examples, and the list is incomplete. Use what the project already has.
 
 | Term | What it means | Examples |
 | --- | --- | --- |

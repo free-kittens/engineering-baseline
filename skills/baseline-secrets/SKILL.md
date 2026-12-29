@@ -21,10 +21,10 @@ Everything the AI reads, a file, a log, the output of a command, becomes part of
 
 | Where | How |
 | --- | --- |
-| CI | The platform's secrets or protected variables (GitHub Actions secrets, GitLab protected and masked variables), scoped to the jobs and branches that need them. Use OIDC or workload identity federation to the cloud provider instead of long-lived keys where it's supported (Lead). |
+| CI | The platform's secrets or protected variables (GitHub Actions secrets, GitLab protected and masked variables), scoped to the jobs and branches that need them. Where it's supported, use OIDC or workload identity federation to the cloud provider, so there are no long-lived keys to leak (Lead). |
 | An application in the cloud | The provider's secret manager (AWS Secrets Manager, GCP Secret Manager, Azure Key Vault) or Vault, read at runtime. |
 | A server or a Raspberry Pi | A file outside the repo, owned by the service's user, mode `600`, referenced by path from Compose (`secrets:` or `env_file:`). |
-| A laptop | The password manager or the OS keychain, not a dotfile in the repo. |
+| A laptop | The password manager or the OS keychain. |
 | Infrastructure state | Encrypted state (see `baseline-iac`). |
 
 The repo has a `.gitignore` for `.env`, `*.tfstate*`, keys and credential files before the first secret exists, and an `.env.example` with names but no values.

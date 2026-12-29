@@ -10,12 +10,12 @@ The decisions, their reasons and their levels are in [references/decisions.md](r
 ## Rules for using it
 
 - **It's not a checklist.** Practice is the baseline for every decision. Lead is a goal only where the person says it matters. Don't push for Lead everywhere.
-- **The person is accountable, not the AI.** Recommend, set up and check, but the person decides what is merged and which level a decision should be at. Never merge change requests, move release tags or change repository rules without being asked.
+- **The person is accountable.** Recommend, set up and check; the person decides what is merged and which level a decision should be at. Never merge change requests, move release tags or change repository rules without being asked.
 - **Every recommendation has a reason.** Name the decision (BL-xx) and say what happens without it.
 
 ## Assessing a repository
 
-1. Look at the evidence rather than asking: the repo's files, the CI configuration, branch protection (with the code host's CLI or API, such as `gh` or `glab`), the update bot's settings, tags, releases and the README. Name the tools the project uses in the terms of [references/tools.md](references/tools.md), and judge the practice, not the product: any tool that does the job counts.
+1. Start from the evidence: the repo's files, the CI configuration, branch protection (with the code host's CLI or API, such as `gh` or `glab`), the update bot's settings, tags, releases and the README. Name the tools the project uses in the terms of [references/tools.md](references/tools.md), and judge the practice: any tool that does the job counts.
 2. For each decision, give the level it's at today with the evidence, and say what's missing for the next level. Write "unknown" where the repo can't show it (backups, alerts, restores) and ask.
 3. Ask the person which decisions should aim for Lead. Default to Practice.
 4. Propose the next steps, smallest and most valuable first. For a new project, start with BL-01, BL-02 and BL-08, and BL-12 to keep them in place.

@@ -12,7 +12,7 @@ Unit tests are the cheapest way to check code that a person didn't write themsel
 ## When writing or changing code
 
 - New or changed logic comes with unit tests **in the same change request**. Not "tests to follow".
-- Test behavior, not implementation: inputs, outputs and the errors a caller can see. A test that mirrors the code line by line proves nothing.
+- Test behavior: inputs, outputs and the errors a caller can see. A test that mirrors the code line by line proves nothing.
 - Cover the edge cases that matter: empty input, bad input, the boundary, the error path from a dependency.
 - Mock only what crosses a boundary (network, clock, filesystem, other services). Prefer a small fake over a mocking framework.
 - Fixing a bug: write the failing test first, then the fix, so the bug can't come back.
