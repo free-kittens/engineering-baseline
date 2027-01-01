@@ -17,6 +17,9 @@ project's .claude/settings.json:
 
   "hooks": {"PreToolUse": [{"matcher": "Bash", "hooks": [
     {"type": "command", "command": "python3 ~/.claude/hooks/guard-merge.py"}]}]}
+
+On Windows it understands Git Bash paths (/c/dir) and names such as gh.exe.
+Use the full path to python.exe in the command there.
 """
 import json
 import os
@@ -34,8 +37,23 @@ def current_branch(cwd):
     return r.stdout.strip() if r.returncode == 0 else ""
 
 
+def program(word):
+    """Return a command's bare name: gh for gh.exe and /usr/bin/gh."""
+    return re.split(r"[/\\]", word)[-1].lower().removesuffix(".exe")
+
+
+def native_path(path, windows=os.name == "nt"):
+    """Expand ~ and, on Windows, turn Git Bash's /c/dir into C:/dir."""
+    path = os.path.expanduser(path)
+    drive = re.match(r"/([A-Za-z])(?=/|$)", path) if windows else None
+    return f"{drive[1].upper()}:{path[2:] or '/'}" if drive else path
+
+
 def commands(command, base):
-    """Yield (directory, words) for each simple command, following cd."""
+    """Yield (directory, words) for each simple command, following cd.
+
+    The first word is reduced to the program's bare name.
+    """
     cwd = base
     for part in re.split(r"&&|\|\||;|\||\n", command):
         try:
@@ -45,9 +63,9 @@ def commands(command, base):
         if not words:
             continue
         if words[0] == "cd" and len(words) > 1:
-            cwd = os.path.join(cwd, os.path.expanduser(words[1]))
+            cwd = os.path.join(cwd, native_path(words[1]))
             continue
-        yield cwd, words
+        yield cwd, [program(words[0])] + words[1:]
 
 
 def check_git_push(cwd, args):
@@ -81,7 +99,7 @@ def main():
     if data.get("tool_name") != "Bash":
         return 0
     command = data.get("tool_input", {}).get("command", "")
-    base = data.get("cwd") or os.getcwd()
+    base = native_path(data.get("cwd") or os.getcwd())
     reasons = []
     for cwd, words in commands(command, base):
         if words[:3] in (["gh", "pr", "merge"], ["glab", "mr", "merge"]):
@@ -94,7 +112,7 @@ def main():
             while i < len(words) and words[i].startswith("-"):
                 if words[i] in ("-C", "-c") and i + 1 < len(words):
                     if words[i] == "-C":
-                        cwd = os.path.join(cwd, os.path.expanduser(words[i + 1]))
+                        cwd = os.path.join(cwd, native_path(words[i + 1]))
                     i += 2
                 else:
                     i += 1

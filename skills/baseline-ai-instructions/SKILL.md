@@ -55,6 +55,13 @@ In Claude Code, copy it to `~/.claude/hooks/` and add it to `~/.claude/settings.
 }
 ```
 
+On Windows:
+
+- Install Python, and use its full path with forward slashes in the command, for example `C:/Users/<user>/AppData/Local/Programs/Python/Python314/python.exe C:/Users/<user>/.claude/hooks/guard-merge.py`. Without that, `python3` can be a shortcut to the Microsoft Store, and a hook that fails to start blocks nothing.
+- Install Git for Windows, which gives Claude Code its Bash tool, and add `"env": {"CLAUDE_CODE_USE_POWERSHELL_TOOL": "0"}` to the settings. The hook checks Bash commands only, so commands run through the PowerShell tool pass unchecked.
+
+After installing it, on any system, ask the assistant to run `gh pr merge --help` and check that it's blocked.
+
 With the hook installed, the person makes the first push to a new repo's `main` and merges every change request. That's the point.
 
 Never weaken or remove a hook, branch protection or a required check to get a task done. Say what it blocked and let the person decide.
