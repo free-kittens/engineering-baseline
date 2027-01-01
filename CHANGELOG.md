@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- How to install the guard hook on Windows, and how to check that it works.
+
+### Fixed
+
+- The guard hook follows Git Bash paths such as `/c/dev/repo` on Windows, so a push from a checkout of `main` there is blocked.
+- The guard hook recognizes `gh`, `glab`, `git` and `curl` when they're called as `.exe` or by their full path.
+
 ## [0.1.0] - 2026-12-29
 
 ### Added

@@ -1,4 +1,5 @@
 """Unit tests for guard-merge.py. Run with: python3 skills/baseline-ai-instructions/hooks/test_guard_merge.py"""
+import importlib.util
 import json
 import os
 import subprocess
@@ -7,6 +8,10 @@ import tempfile
 import unittest
 
 HOOK = os.path.join(os.path.dirname(os.path.abspath(__file__)), "guard-merge.py")
+
+spec = importlib.util.spec_from_file_location("guard_merge", HOOK)
+guard = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(guard)
 
 
 def run(command, cwd):
@@ -80,6 +85,33 @@ class GuardMergeTest(unittest.TestCase):
         self.assertBlocked("git push origin --delete v1.0.0")
         self.assertBlocked("git push origin :refs/tags/v1.0.0")
         self.assertBlocked("git push origin +v1.0.0:refs/tags/v1.0.0")
+
+    def test_exe_names_and_full_paths_are_recognized(self):
+        self.checkout("feature")
+        self.assertBlocked("gh.exe pr merge 12")
+        self.assertBlocked('"/c/Program Files/GitHub CLI/gh.exe" pr merge 12')
+        self.assertBlocked(r'"C:\Program Files\GitHub CLI\gh.exe" pr merge 12')
+        self.assertBlocked("/usr/bin/gh pr merge 12")
+        self.assertBlocked("git.exe push origin main")
+        self.assertAllowed("gh.exe pr create --fill")
+        self.assertAllowed("git.exe push origin feature")
+
+    def test_native_path(self):
+        for path, expected in (("/c/dev/repo", "C:/dev/repo"), ("/d", "D:/"), ("/c/", "C:/"),
+                               ("/tmp/repo", "/tmp/repo"), ("C:/dev/repo", "C:/dev/repo"), ("repo", "repo")):
+            self.assertEqual(guard.native_path(path, windows=True), expected)
+        self.assertEqual(guard.native_path("/c/dev/repo", windows=False), "/c/dev/repo")
+
+    @unittest.skipUnless(os.name == "nt", "Git Bash paths are only translated on Windows")
+    def test_git_bash_paths_are_followed(self):
+        path = os.path.realpath(self.repo).replace("\\", "/")
+        path = f"/{path[0].lower()}{path[2:]}"
+        elsewhere = os.path.dirname(HOOK)
+        for command in (f'cd "{path}" && git push', f'git -C "{path}" push'):
+            self.checkout("main")
+            self.assertEqual(run(command, elsewhere)[0], 2, f"{command!r} should be blocked on main")
+            self.checkout("feature")
+            self.assertEqual(run(command, elsewhere)[0], 0, f"{command!r} should be allowed on a branch")
 
     def test_other_tools_are_ignored(self):
         payload = json.dumps({"tool_name": "Edit", "tool_input": {}, "cwd": self.repo})
